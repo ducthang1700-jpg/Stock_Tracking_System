@@ -1,4 +1,4 @@
-# DNSE Board
+# Thang Platform
 
 Real-time Vietnamese stock dashboard: live prices over WebSocket, portfolio tracking, and trading signals that are **backtested and labelled honestly, including when they do not work**.
 
