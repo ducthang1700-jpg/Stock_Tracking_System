@@ -1,0 +1,223 @@
+symbol,name,sector,vn30
+VCB,Vietcombank,Ngân hàng,1
+BID,BIDV,Ngân hàng,1
+CTG,VietinBank,Ngân hàng,1
+TCB,Techcombank,Ngân hàng,1
+VPB,VPBank,Ngân hàng,1
+MBB,MB Bank,Ngân hàng,1
+ACB,Ngân hàng Á Châu,Ngân hàng,1
+STB,Sacombank,Ngân hàng,1
+HDB,HDBank,Ngân hàng,1
+TPB,TPBank,Ngân hàng,1
+VIB,VIB,Ngân hàng,1
+SHB,SHB,Ngân hàng,1
+LPB,LPBank,Ngân hàng,1
+MSB,MSB,Ngân hàng,0
+OCB,Ngân hàng Phương Đông,Ngân hàng,0
+EIB,Eximbank,Ngân hàng,0
+SSB,SeABank,Ngân hàng,1
+NAB,Nam A Bank,Ngân hàng,0
+ABB,ABBank,Ngân hàng,0
+BAB,Bac A Bank,Ngân hàng,0
+VBB,VietBank,Ngân hàng,0
+BVB,BaoViet Bank,Ngân hàng,0
+KLB,Kienlongbank,Ngân hàng,0
+NVB,NCB,Ngân hàng,0
+SSI,Chứng khoán SSI,Chứng khoán,1
+VND,Chứng khoán VNDirect,Chứng khoán,0
+VCI,Chứng khoán Vietcap,Chứng khoán,0
+HCM,Chứng khoán HSC,Chứng khoán,0
+SHS,Chứng khoán SHS,Chứng khoán,0
+MBS,Chứng khoán MB,Chứng khoán,0
+FTS,Chứng khoán FPT,Chứng khoán,0
+BSI,Chứng khoán BIDV,Chứng khoán,0
+CTS,Chứng khoán VietinBank,Chứng khoán,0
+VIX,Chứng khoán VIX,Chứng khoán,0
+ORS,Chứng khoán Tiên Phong,Chứng khoán,0
+VDS,Chứng khoán Rồng Việt,Chứng khoán,0
+AGR,Chứng khoán Agribank,Chứng khoán,0
+VHM,Vinhomes,Bất động sản,1
+VIC,Vingroup,Bất động sản,1
+NVL,Novaland,Bất động sản,0
+KDH,Khang Điền,Bất động sản,0
+DXG,Đất Xanh,Bất động sản,0
+DIG,DIC Corp,Bất động sản,0
+PDR,Phát Đạt,Bất động sản,0
+NLG,Nam Long,Bất động sản,0
+CEO,Tập đoàn C.E.O,Bất động sản,0
+HDG,Tập đoàn Hà Đô,Bất động sản,0
+KBC,Kinh Bắc,Bất động sản,0
+IDC,IDICO,Bất động sản,0
+SZC,Sonadezi Châu Đức,Bất động sản,0
+BCM,Becamex IDC,Bất động sản,1
+SIP,Sài Gòn VRG,Bất động sản,0
+TCH,Hoàng Huy,Bất động sản,0
+HQC,Hoàng Quân,Bất động sản,0
+SCR,TTC Land,Bất động sản,0
+QCG,Quốc Cường Gia Lai,Bất động sản,0
+NTL,Từ Liêm,Bất động sản,0
+CRE,Bất động sản Thế Kỷ,Bất động sản,0
+TDH,Thủ Đức House,Bất động sản,0
+LDG,LDG,Bất động sản,0
+ITC,Đầu tư và Kinh doanh nhà,Bất động sản,0
+VRE,Vincom Retail,Bất động sản,0
+HDC,Nhà Bà Rịa - Vũng Tàu,Bất động sản,0
+DXS,Dat Xanh Services,Bất động sản,0
+TIG,Tập đoàn Thăng Long,Bất động sản,0
+NBB,Năm Bảy Bảy,Bất động sản,0
+LHG,Long Hậu,Bất động sản,0
+HPG,Hòa Phát,Thép và vật liệu,1
+HSG,Hoa Sen,Thép và vật liệu,0
+NKG,Nam Kim,Thép và vật liệu,0
+SMC,SMC,Thép và vật liệu,0
+TLH,Tiến Lên,Thép và vật liệu,0
+POM,Pomina,Thép và vật liệu,0
+VGS,Ống thép Việt Đức,Thép và vật liệu,0
+TVN,Thép Việt Nam,Thép và vật liệu,0
+BCC,Xi măng Bỉm Sơn,Thép và vật liệu,0
+VCS,Vicostone,Thép và vật liệu,0
+KSB,Khoáng sản Bình Dương,Thép và vật liệu,0
+VGC,Viglacera,Thép và vật liệu,0
+DHA,Hóa An,Thép và vật liệu,0
+CTI,Cường Thuận IDICO,Thép và vật liệu,0
+MWG,Thế Giới Di Động,Bán lẻ,1
+PNJ,Vàng bạc Phú Nhuận,Bán lẻ,0
+FRT,FPT Retail,Bán lẻ,0
+DGW,Digiworld,Bán lẻ,0
+PET,Petrosetco,Bán lẻ,0
+AST,Dịch vụ hàng không Taseco,Bán lẻ,0
+HAX,Haxaco,Bán lẻ,0
+FPT,FPT,Công nghệ và viễn thông,1
+CMG,CMC,Công nghệ và viễn thông,0
+ELC,Elcom,Công nghệ và viễn thông,0
+ITD,Công nghệ Tiên Phong,Công nghệ và viễn thông,0
+VGI,Viettel Global,Công nghệ và viễn thông,0
+FOX,FPT Telecom,Công nghệ và viễn thông,0
+CTR,Viettel Construction,Công nghệ và viễn thông,0
+VTP,Viettel Post,Công nghệ và viễn thông,0
+SAM,SAM Holdings,Công nghệ và viễn thông,0
+GAS,PV Gas,Dầu khí,1
+PLX,Petrolimex,Dầu khí,1
+PVD,PV Drilling,Dầu khí,0
+PVS,PTSC,Dầu khí,0
+PVT,PVTrans,Dầu khí,0
+BSR,Lọc hóa dầu Bình Sơn,Dầu khí,0
+OIL,PV Oil,Dầu khí,0
+PVC,PVC,Dầu khí,0
+PVB,PV Coating,Dầu khí,0
+PLC,Hóa dầu Petrolimex,Dầu khí,0
+CNG,CNG Việt Nam,Dầu khí,0
+PGC,Gas Petrolimex,Dầu khí,0
+PSH,Dầu khí Nam Sông Hậu,Dầu khí,0
+POW,PV Power,Điện và năng lượng,1
+REE,Cơ điện lạnh REE,Điện và năng lượng,0
+GEG,Điện Gia Lai,Điện và năng lượng,0
+QTP,Nhiệt điện Quảng Ninh,Điện và năng lượng,0
+VSH,Thủy điện Vĩnh Sơn Sông Hinh,Điện và năng lượng,0
+TTA,Trường Thành,Điện và năng lượng,0
+BCG,Bamboo Capital,Điện và năng lượng,0
+GEX,Gelex,Điện và năng lượng,0
+SJD,Thủy điện Cần Đơn,Điện và năng lượng,0
+CHP,Thủy điện miền Trung,Điện và năng lượng,0
+TMP,Thủy điện Thác Mơ,Điện và năng lượng,0
+KHP,Điện lực Khánh Hòa,Điện và năng lượng,0
+HND,Nhiệt điện Hải Phòng,Điện và năng lượng,0
+PPC,Nhiệt điện Phả Lại,Điện và năng lượng,0
+VNM,Vinamilk,Thực phẩm và đồ uống,1
+MSN,Masan,Thực phẩm và đồ uống,1
+SAB,Sabeco,Thực phẩm và đồ uống,1
+KDC,Kido,Thực phẩm và đồ uống,0
+QNS,Đường Quảng Ngãi,Thực phẩm và đồ uống,0
+BHN,Habeco,Thực phẩm và đồ uống,0
+SBT,Thành Thành Công - Biên Hòa,Thực phẩm và đồ uống,0
+LSS,Đường Lam Sơn,Thực phẩm và đồ uống,0
+DBC,Dabaco,Thực phẩm và đồ uống,0
+BAF,BAF Việt Nam,Thực phẩm và đồ uống,0
+HAG,Hoàng Anh Gia Lai,Thực phẩm và đồ uống,0
+HNG,HAGL Agrico,Thực phẩm và đồ uống,0
+PAN,Tập đoàn PAN,Thực phẩm và đồ uống,0
+ASM,Sao Mai,Thực phẩm và đồ uống,0
+SLS,Mía đường Sơn La,Thực phẩm và đồ uống,0
+MCH,Masan Consumer,Thực phẩm và đồ uống,0
+VOC,Vocarimex,Thực phẩm và đồ uống,0
+VHC,Vĩnh Hoàn,Thủy sản,0
+ANV,Nam Việt,Thủy sản,0
+FMC,Sao Ta,Thủy sản,0
+IDI,IDI,Thủy sản,0
+MPC,Minh Phú,Thủy sản,0
+CMX,Camimex,Thủy sản,0
+DGC,Đức Giang,Hóa chất và phân bón,0
+DPM,Đạm Phú Mỹ,Hóa chất và phân bón,0
+DCM,Đạm Cà Mau,Hóa chất và phân bón,0
+CSV,Hóa chất cơ bản miền Nam,Hóa chất và phân bón,0
+LAS,Supe Lâm Thao,Hóa chất và phân bón,0
+BFC,Phân bón Bình Điền,Hóa chất và phân bón,0
+DDV,DAP-Vinachem,Hóa chất và phân bón,0
+AAA,Nhựa An Phát,Hóa chất và phân bón,0
+BMP,Nhựa Bình Minh,Hóa chất và phân bón,0
+NTP,Nhựa Tiền Phong,Hóa chất và phân bón,0
+APH,An Phát Holdings,Hóa chất và phân bón,0
+DRC,Cao su Đà Nẵng,Cao su,0
+VCG,Vinaconex,Xây dựng và hạ tầng,0
+CTD,Coteccons,Xây dựng và hạ tầng,0
+HHV,Đầu tư hạ tầng giao thông Đèo Cả,Xây dựng và hạ tầng,0
+LCG,Licogi 16,Xây dựng và hạ tầng,0
+FCN,FECON,Xây dựng và hạ tầng,0
+HBC,Hòa Bình,Xây dựng và hạ tầng,0
+VPI,Văn Phú Invest,Xây dựng và hạ tầng,0
+CII,CII,Xây dựng và hạ tầng,0
+HUT,Tasco,Xây dựng và hạ tầng,0
+PHC,Phục Hưng Holdings,Xây dựng và hạ tầng,0
+HTN,Hưng Thịnh Incons,Xây dựng và hạ tầng,0
+VJC,Vietjet,Hàng không và vận tải,1
+HVN,Vietnam Airlines,Hàng không và vận tải,0
+ACV,Cảng hàng không Việt Nam,Hàng không và vận tải,0
+SCS,Dịch vụ hàng hóa Sài Gòn,Hàng không và vận tải,0
+SGP,Cảng Sài Gòn,Hàng không và vận tải,0
+GMD,Gemadept,Hàng không và vận tải,0
+HAH,Hải An,Hàng không và vận tải,0
+VOS,Vosco,Hàng không và vận tải,0
+VSC,Viconship,Hàng không và vận tải,0
+TCL,Tân cảng Logistics,Hàng không và vận tải,0
+DVP,Cảng Đình Vũ,Hàng không và vận tải,0
+PHP,Cảng Hải Phòng,Hàng không và vận tải,0
+SKG,Superdong,Hàng không và vận tải,0
+TCM,Thành Công,Dệt may và da giày,0
+TNG,TNG,Dệt may và da giày,0
+MSH,May Sông Hồng,Dệt may và da giày,0
+VGT,Vinatex,Dệt may và da giày,0
+STK,Sợi Thế Kỷ,Dệt may và da giày,0
+GIL,Gilimex,Dệt may và da giày,0
+EVE,Everpia,Dệt may và da giày,0
+GVR,Cao su Việt Nam,Cao su,1
+PHR,Cao su Phước Hòa,Cao su,0
+DPR,Cao su Đồng Phú,Cao su,0
+CSM,Cao su Miền Nam,Cao su,0
+TRC,Cao su Tây Ninh,Cao su,0
+BRC,Cao su Bến Thành,Cao su,0
+DRI,Cao su Đắk Lắk,Cao su,0
+BVH,Bảo Việt,Bảo hiểm,1
+PVI,PVI,Bảo hiểm,0
+MIG,Quân đội MIC,Bảo hiểm,0
+BMI,Bảo Minh,Bảo hiểm,0
+PTI,Bảo hiểm Bưu điện,Bảo hiểm,0
+BIC,Bảo hiểm BIDV,Bảo hiểm,0
+VNR,Tái bảo hiểm Việt Nam,Bảo hiểm,0
+PRE,Tái bảo hiểm PVI,Bảo hiểm,0
+DHG,Dược Hậu Giang,Y tế và dược phẩm,0
+IMP,Imexpharm,Y tế và dược phẩm,0
+TRA,Traphaco,Y tế và dược phẩm,0
+DBD,Dược Bình Định,Y tế và dược phẩm,0
+PME,Pymepharco,Y tế và dược phẩm,0
+TNH,Bệnh viện Quốc tế Thái Nguyên,Y tế và dược phẩm,0
+JVC,Thiết bị y tế Việt Nhật,Y tế và dược phẩm,0
+DVN,Dược Việt Nam,Y tế và dược phẩm,0
+VEA,VEAM,Ô tô và công nghiệp,0
+SVC,Savico,Ô tô và công nghiệp,0
+TMS,Transimex,Ô tô và công nghiệp,0
+DAT,Đầu tư Đất Việt,Ô tô và công nghiệp,0
+GEE,Gelex Electric,Ô tô và công nghiệp,0
+CTF,City Auto,Ô tô và công nghiệp,0
+TCO,Duyên Hải,Ô tô và công nghiệp,0
+SRC,Cao su Sao Vàng,Ô tô và công nghiệp,0
+PTB,Phú Tài,Ô tô và công nghiệp,0

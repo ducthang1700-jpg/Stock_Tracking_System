@@ -1,0 +1,27 @@
+/* Biến giao diện: phông chữ, màu nền tối (mặc định) và nền sáng. Mọi file CSS khác chỉ dùng biến ở đây. */
+@font-face{font-family:Inter;font-display:swap;font-weight:100 900;src:url(/static/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF}
+@font-face{font-family:Inter;font-display:swap;font-weight:100 900;src:url(/static/fonts/inter-vietnamese-wght-normal.woff2) format("woff2");unicode-range:U+0, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+1EA0-1EF9, U+20AB}
+@font-face{font-family:Inter;font-display:swap;font-weight:100 900;src:url(/static/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF}
+:root{
+  color-scheme:dark;
+  --bg:#0b0f17;--panel:#121824;--panel2:#1a2231;--line:#253044;--text:#e9eef6;--mute:#96a3b7;
+  --accent:#3d7bf2;--accent-h:#5a90f7;--accent-tx:#8fb6ff;--accent-soft:rgba(61,123,242,.16);--ring:rgba(61,123,242,.32);
+  --up:#2cc56f;--down:#f4545c;--ref:#e8b62c;--ref-fill:#e8b62c;--ceil:#d86bef;--floor:#2fcbe6;
+  --up-soft:rgba(44,197,111,.15);--down-soft:rgba(244,84,92,.15);--ref-soft:rgba(232,182,44,.13);
+  --up-bd:rgba(44,197,111,.38);--down-bd:rgba(244,84,92,.42);--ref-bd:rgba(232,182,44,.38);--accent-bd:rgba(61,123,242,.42);
+  --warn:#f2a63a;--teal:#35d0ba;--orange:#fb9a5b;
+  --ctl:#1a2231;--ctl-bd:#324059;--ctl-h:#232e42;--row:rgba(120,150,200,.055);--row-h:rgba(61,123,242,.11);--rule:rgba(140,160,200,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.18);--pop:0 14px 36px rgba(0,0,0,.5);--scrim:rgba(4,7,13,.68);
+  --r:12px;--r-sm:8px;--side:232px;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f3f5f9;--panel:#fff;--panel2:#f3f6fb;--line:#dce2ec;--text:#162033;--mute:#586679;
+  --accent:#2360e0;--accent-h:#1b4fc0;--accent-tx:#1f57cc;--accent-soft:rgba(35,96,224,.10);--ring:rgba(35,96,224,.25);
+  --up:#0a7f43;--down:#cf2433;--ref:#8f6200;--ref-fill:#e3a90c;--ceil:#a322bb;--floor:#0a7390;
+  --up-soft:rgba(10,127,67,.11);--down-soft:rgba(207,36,51,.10);--ref-soft:rgba(184,130,0,.13);
+  --up-bd:rgba(10,127,67,.35);--down-bd:rgba(207,36,51,.35);--ref-bd:rgba(184,130,0,.42);--accent-bd:rgba(35,96,224,.35);
+  --warn:#a35c00;--teal:#0b7568;--orange:#b04a0c;
+  --ctl:#fff;--ctl-bd:#c9d2e0;--ctl-h:#edf2fa;--row:rgba(30,60,120,.025);--row-h:rgba(35,96,224,.07);--rule:rgba(30,50,90,.10);
+  --shadow:0 1px 2px rgba(20,35,65,.05),0 4px 16px rgba(20,35,65,.05);--pop:0 14px 36px rgba(20,35,65,.18);--scrim:rgba(22,32,51,.45);
+}

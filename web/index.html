@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNSE Board</title>
+<meta name="description" content="Bảng giá, danh mục và phân tích cổ phiếu Việt Nam theo thời gian thực. Chỉ đọc dữ liệu.">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<script>try{const t=localStorage.getItem("dnseTheme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/components.css">
+<link rel="stylesheet" href="/static/css/layout.css">
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-6 4 3 7-9"/><path d="M15 5h5v5"/></svg><b>DNSE Board</b></div>
+  <nav id="pageNav" aria-label="Trang chính"><span class="navG">Hằng ngày</span><button type="button" data-page="act" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><span>Lệnh hôm nay</span></button>
+<button type="button" data-page="mkt" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><span>Thị trường</span></button>
+<button type="button" data-page="board" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></svg><span>Bảng giá theo dõi</span></button>
+<span class="navG">Danh mục</span><button type="button" data-page="pf" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Danh mục của tôi</span></button>
+<button type="button" data-page="pm" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Quản trị danh mục</span></button>
+<button type="button" data-page="perf" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg><span>Nhật ký và hiệu suất</span></button>
+<span class="navG">Phân tích</span><button type="button" data-page="work" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 15v5M17 4v5M17 17v3"/><rect x="5" y="7" width="4" height="8" rx="1"/><rect x="15" y="9" width="4" height="8" rx="1"/></svg><span>Phân tích từng mã</span><b id="pgSym"></b></button>
+</nav>
+  <div class="sideFoot">
+    <button type="button" id="prefBtn" title="Trang mở đầu, vốn, rủi ro, phí, cỡ chữ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span>Cá nhân hóa</span></button>
+    <button type="button" id="themeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg><span id="themeLb">Nền sáng</span></button>
+    <p title="App chỉ nhận dữ liệu thị trường. Không có đặt lệnh, không dùng trading token/OTP, không truy cập tài khoản giao dịch.">Chỉ đọc dữ liệu thị trường, không đặt lệnh.</p>
+  </div>
+</aside>
+<div id="shell">
+<header>
+  <h1 id="pageTitle">Lệnh hôm nay</h1>
+  <span id="status" class="pill btn starting" title="Mở màn hình kết nối">Đang khởi động…</span>
+  <span id="clock"></span>
+  <span class="sp"></span>
+  <button id="dataBtn" type="button" data-st="off" title="Dữ liệu cá nhân">Dữ liệu<i class="dtDot"></i></button>
+  <button id="alBtn" type="button" title="Cảnh báo giá / điểm">Cảnh báo</button>
+  <button id="btnConn" type="button">Kết nối DNSE</button>
+  <span id="who" hidden></span>
+</header>
+<div id="banner"></div>
+<section id="indexes" aria-label="Chỉ số thị trường"></section>
+<main>
+  <div id="symBar"><div id="symMine"></div><div id="symFind"><input id="symQ" placeholder="Tìm mã hoặc tên công ty rồi Enter…" maxlength="30" autocomplete="off"><div id="symRes" hidden></div></div></div>
+  <section class="panel" id="mkPanel">
+    <div class="bar"><b>Thị trường</b>
+      <div id="mkTabs" class="mktabs"></div><span class="sp"></span>
+      </div>
+    <div id="mkBody" class="mkbody"></div>
+  </section>
+  <section class="panel" id="wlPanel">
+    <div class="bar">
+      <b>Danh mục theo dõi</b><button type="button" id="mkMore" style="font-size:12px" title="Thêm tối đa 40 mã nữa để quét dòng tiền rộng hơn (mỗi mã tải lịch sử nên có thể mất vài chục giây)">Thêm 40 mã</button> <button type="button" id="mkVn30" style="font-size:12px" title="Thêm 30 mã VN30 vào danh mục để xếp hạng đầy đủ hơn">Thêm VN30</button>
+      <span class="sp"></span>
+      <form id="addForm" style="display:flex;gap:6px;position:relative">
+        <input id="addSym" placeholder="Nhập mã hoặc tên, VD: S, ACB, ngân hàng" maxlength="30" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug">
+        <button type="submit">Thêm</button>
+        <ul id="sug" role="listbox" hidden></ul>
+      </form>
+    </div>
+    <div class="wrap">
+      <table>
+        <thead><tr>
+          <th>Mã</th><th>TC</th><th>Trần</th><th>Sàn</th><th>Mua 1</th><th>Bán 1</th>
+          <th>Giá khớp</th><th>+/-</th><th>%</th><th>Tổng KL</th><th>Cao</th><th>Thấp</th><th title="Điểm kỹ thuật -100..+100 (quy tắc, có thể kèm ML nếu đã kiểm chứng)">Điểm</th><th class="rm"></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="panel" id="pfPanel">
+    <div class="bar"><b>Danh mục của tôi</b><span id="pfLive" style="font-size:12px;color:var(--mute)"></span><span class="sp"></span></div>
+    <div id="pfBody" class="mkbody"></div>
+  </section>
+  <section class="panel" id="pmPanel">
+    <div class="bar"><b>Quản trị danh mục</b><span class="sp"></span><span style="font-size:12px;color:var(--mute)">Vốn và mức rủi ro lấy từ trang Lệnh hôm nay</span></div>
+    <div id="pmBody" class="mkbody"></div>
+  </section>
+  <section class="panel" id="perfPanel">
+    <div class="bar"><b>Nhật ký giao dịch và hiệu suất</b><span class="sp"></span><span style="font-size:12px;color:var(--mute)">Dữ liệu lưu trên máy bạn</span></div>
+    <div id="perfBody" class="mkbody"></div>
+  </section>
+  <section class="panel" id="work">
+    <div id="chartCol">
+      <div id="dHead"><div class="s" id="dSym">–</div><div class="p" id="dPrice">–</div><div class="m" id="dMeta"></div></div>
+      <div id="resBar"></div>
+      <div id="chartBox"><div id="chart"></div><div id="fcTag" hidden></div><div id="chartMsg"></div></div>
+      <div id="indMenu" hidden></div>
+      <div id="cmpBox" hidden></div>
+      <div id="book">
+        <div class="bids"><h4>MUA</h4><div id="bids"></div></div>
+        <div><h4>BÁN</h4><div id="offers"></div></div>
+      </div>
+      <div class="note">Nến trong ngày chỉ gồm dữ liệu nhận từ lúc bạn mở ứng dụng; khung Ngày và phần phân tích dùng nến ngày tải qua REST. Esc để thoát toàn màn hình.</div>
+    </div>
+    <div id="anaCol"><button id="anaClose" data-act="ana" title="Tắt phần phân tích bên phải">Tắt ✕</button><div class="anaIn">
+      <div id="anaTop"></div>
+      <div id="tabs"></div>
+      <div id="ana"><div class="warn">Chọn một mã để xem phân tích.</div></div>
+    </div></div>
+  </section>
+</main>
+</div>
+<div id="toast"></div>
+<dialog id="sellDlg" style="max-width:460px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:15px" id="sellTitle">Bán cổ phiếu</b><span style="flex:1"></span><button type="button" id="sellX">Đóng ✕</button></div><div id="sellBody"></div></dialog>
+<dialog id="cashDlg" style="max-width:440px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:15px">Vốn và tiền mặt</b><span style="flex:1"></span><button type="button" id="csX">Đóng ✕</button></div>
+  <label style="display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute);margin-bottom:8px">Tiền mặt thực tế trên DNSE (đồng, gồm cả tiền bán chờ về)<input id="csCash" type="text" inputmode="numeric"></label>
+  <label style="display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute);margin-bottom:8px">Vốn đầu tư: tổng tiền đã nạp vào tài khoản (đồng)<input id="csCap" type="text" inputmode="numeric"></label>
+  <div id="csNc"></div>
+  <div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:12px;color:var(--mute)">Hoặc ghi nạp / rút tiền (đồng)<div style="display:flex;gap:6px;margin-top:3px"><input id="csMove" type="text" inputmode="numeric" placeholder="vd 10.000.000" style="flex:1;min-width:0"><button type="button" id="csIn">+ Nạp</button><button type="button" id="csOut">− Rút</button></div></div>
+  <div class="vzNote" style="margin:8px 0">Để trống ô tiền mặt nếu muốn app tự tính: vốn − giá vốn các mã đang giữ + lãi/lỗ ròng đã chốt. Nhập số dư thật thì app khớp theo số đó, rồi tự cộng khi bán và trừ khi thêm mã. Nạp hoặc rút làm vốn và tiền mặt cùng tăng hoặc giảm đúng số tiền đó.</div>
+  <div style="display:flex;gap:8px;align-items:center"><button type="button" id="csOk" style="font-weight:600">Lưu</button><span id="csMsg" style="font-size:12px;color:var(--mute)"></span></div></dialog>
+<dialog id="prefDlg" style="max-width:520px"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:15px">Cá nhân hóa</b><span style="flex:1"></span><button type="button" id="prefX">Đóng ✕</button></div>
+  <div class="g"><label>Trang mở đầu<select id="pfStart"><option value="last">Nhớ trang lần trước</option><option value="act">Lệnh hôm nay</option><option value="mkt">Thị trường</option><option value="board">Bảng giá theo dõi</option><option value="pf">Danh mục của tôi</option><option value="pm">Quản trị danh mục</option><option value="perf">Nhật ký và hiệu suất</option><option value="work">Phân tích từng mã</option></select></label>
+  <label>Học máy<select id="pfMlAuto"><option value="1">Tự chạy khi mở phân tích</option><option value="0">Chỉ chạy khi tôi bấm</option></select></label>
+  <label>Cỡ chữ<select id="pfFont"><option value="0">Bình thường</option><option value="1">Lớn</option></select></label>
+  <label>Vốn đầu tư (đồng)<input id="pfCap" type="text" inputmode="numeric"></label>
+  <label>Lỗ tối đa mỗi mã (% vốn)<input id="pfRisk" type="text" inputmode="decimal"></label>
+  <label>Tổng lỗ tối đa cả danh mục (% vốn)<input id="pfTot" type="text" inputmode="decimal"></label>
+  <label>Phí mua (%)<input id="pfBuyFee" type="text" inputmode="decimal"></label>
+  <label>Phí bán (%)<input id="pfSellFee" type="text" inputmode="decimal"></label>
+  <label>Thuế bán (%)<input id="pfTax" type="text" inputmode="decimal"></label></div>
+  <div style="color:var(--mute);font-size:12px;margin-bottom:8px">Phí và thuế dùng để tính số cổ nên mua và lãi ròng dự kiến ở "Lệnh hôm nay". Mặc định: phí 0,15% mỗi chiều, thuế bán 0,1%. Hãy nhập đúng biểu phí của công ty chứng khoán bạn dùng.</div>
+  <div style="display:flex;gap:8px"><button type="button" id="prefSave" style="font-weight:600">Lưu</button><button type="button" id="prefReset">Về mặc định</button></div></dialog>
+
+<div id="alertStack"></div>
+<dialog id="dataDlg"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:15px">Dữ liệu cá nhân</b><span style="flex:1"></span><button type="button" id="dataClose">Đóng</button></div><div id="dataBody"></div></dialog>
+<dialog id="alDlg">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:15px">Cảnh báo giá và điểm</b><span style="flex:1"></span><button type="button" id="alClose">Đóng</button></div>
+  <div class="capin" style="flex-wrap:wrap;align-items:flex-end">
+    <label>Mã <select id="alSym"></select></label>
+    <label>Điều kiện <select id="alKind"><option value="price_ge">Giá ≥</option><option value="price_le">Giá ≤</option><option value="pct_ge">Tăng trong ngày ≥ (%)</option><option value="pct_le">Giảm trong ngày ≥ (%)</option><option value="score_ge">Điểm ≥</option><option value="score_le">Điểm ≤</option><option value="zone">Điểm đổi vùng</option><option value="entry">★ Điểm vào hợp lý, lợi nhuận cao</option></select></label>
+    <label id="alValWrap">Giá trị <input id="alVal" type="text" inputmode="decimal" style="width:90px"> <span id="alUnit"></span></label>
+    <label>Hiệu lực từ ngày <input id="alStart" type="date"></label>
+    <label>Hết hạn ngày <input id="alEnd" type="date"></label>
+    <label style="display:flex;gap:4px;align-items:center"><input id="alRepeat" type="checkbox"> Lặp lại (nghỉ 30 phút)</label>
+    <button type="button" id="alAdd" style="background:var(--accent);border-color:var(--accent);color:#fff">Thêm cảnh báo</button>
+  </div>
+  <div id="alErr" style="color:var(--down);font-size:12px;min-height:16px"></div>
+  <div id="alList" style="margin:6px 0"></div>
+  <h4 style="margin:12px 0 4px">Đã kích hoạt gần đây</h4><div id="alLog"></div>
+  <div style="color:var(--mute);font-size:12px;margin-top:10px;line-height:1.5">Cảnh báo được lưu trong trình duyệt của bạn và chỉ được kiểm tra khi trang web này đang mở (và có dữ liệu chạy). Đóng trang hoặc để máy ngủ thì không có cảnh báo nào được gửi. Vùng điểm: Bán mạnh &lt; −40, Nghiêng bán −40…−15, Trung tính −15…15, Nghiêng mua 15…40, Mua mạnh &gt; 40. Cảnh báo giá dựa trên giá khớp mới nhất, không đảm bảo bắt được mọi nhịp nhảy giá. Không phải lời khuyên đầu tư.</div>
+</dialog>
+<dialog id="idxDlg">
+  <div class="dhead"><h2 id="idxTitle">VN-Index</h2><button type="button" id="idxClose" class="xclose" title="Đóng">×</button></div>
+  <div id="idxHead"></div>
+  <div id="idxBar" style="display:flex;flex-wrap:wrap;gap:10px;font-size:12px;margin:8px 0"></div>
+  <div id="idxChartBox"><div id="idxChart"></div><div id="idxMsg"></div></div>
+  <div id="idxInfo" style="font-size:13px"></div>
+</dialog>
+
+<dialog id="dlg">
+  <div class="dhead"><h2>Kết nối DNSE</h2><button type="button" id="dClose" class="xclose" title="Đóng">×</button></div>
+  <div id="dState" class="dstate">…</div>
+  <p id="dAcc" class="dacc"></p>
+  <div id="dWarn" class="dwarn" hidden>Bạn đang mở trang qua địa chỉ không phải localhost và không dùng HTTPS nên không thể nhập key ở đây.
+    Hãy mở <b>http://127.0.0.1:8000</b> trên chính máy đang chạy app.</div>
+  <form id="connForm" autocomplete="off">
+    <label>Môi trường
+      <select id="cEnv">
+        <option value="prod">Production (dữ liệu thật)</option>
+        <option value="sandbox">Sandbox (thử nghiệm, dùng key riêng của sandbox)</option>
+      </select>
+    </label>
+    <label>API Key
+      <input id="cKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256" placeholder="Dán API Key">
+    </label>
+    <label>API Secret
+      <input id="cSecret" type="password" autocomplete="new-password" spellcheck="false" maxlength="256" placeholder="Dán API Secret">
+    </label>
+    <label class="chk"><input type="checkbox" id="cSave" checked>
+      <span>Lưu key vào file <code>.env</code> trên máy này để lần sau tự kết nối (chỉ lưu sau khi kết nối thành công)</span></label>
+    <div><button type="submit" class="primary" id="cGo">Lưu &amp; kết nối</button></div>
+  </form>
+  <div class="row2">
+    <button type="button" id="cRe">Kết nối lại bằng key đang dùng</button>
+    <button type="button" id="cDemo">Dùng dữ liệu demo</button>
+    <button type="button" id="cOff">Ngắt kết nối</button>
+    <button type="button" id="cForget" class="danger">Xoá key đã lưu</button>
+  </div>
+  <details>
+    <summary>Chưa có API Key? Cách lấy</summary>
+    <ol>
+      <li>Đăng nhập <b>EntradeX</b> (web), vào <b>Thông tin cá nhân → LightSpeed API</b>
+        (<a href="https://entradex.dnse.com.vn/thong-tin-ca-nhan/light-speed" target="_blank" rel="noopener noreferrer">mở trang này</a>).</li>
+      <li>Nếu chưa đăng ký, bấm <b>Đăng ký</b> và ký hợp đồng theo hướng dẫn. Cần có tài khoản giao dịch DNSE và đã xác thực email.</li>
+      <li>Sao chép <b>API Key</b>. <b>API Secret chỉ hiện một lần</b>, hãy lưu ngay. Nếu lỡ mất thì chọn <b>Tạo lại</b>
+        (có thể làm AmiX mất kết nối cho tới khi bạn dán key mới vào đó).</li>
+      <li>Dán vào form bên trên rồi bấm <b>Lưu &amp; kết nối</b>.</li>
+    </ol>
+    <a href="https://hdsd.dnse.com.vn/san-pham-dich-vu/ami-x/ii.-cai-dat-amibroker/huong-dan-lay-api-key" target="_blank" rel="noopener noreferrer">Hướng dẫn chính thức của DNSE</a>
+  </details>
+  <p class="dnote">Key chỉ gửi tới app đang chạy trên máy bạn rồi tới DNSE, không gửi đi nơi nào khác, và sẽ không bao giờ hiển thị lại.
+    Ô nhập sẽ được xoá ngay sau khi bấm kết nối.</p>
+</dialog>
+
+<script src="/static/vendor/lightweight-charts-4.2.0.js"></script>
+<script src="/static/js/core.js"></script>
+<script src="/static/js/board.js"></script>
+<script src="/static/js/analysis.js"></script>
+<script src="/static/js/chart.js"></script>
+<script src="/static/js/indicators.js"></script>
+<script src="/static/js/index-chart.js"></script>
+<script src="/static/js/levels.js"></script>
+<script src="/static/js/position.js"></script>
+<script src="/static/js/adjust.js"></script>
+<script src="/static/js/market.js"></script>
+<script src="/static/js/orders.js"></script>
+<script src="/static/js/risk.js"></script>
+<script src="/static/js/journal.js"></script>
+<script src="/static/js/portfolio.js"></script>
+<script src="/static/js/alerts.js"></script>
+<script src="/static/js/store.js"></script>
+<script src="/static/js/fundamentals.js"></script>
+<script src="/static/js/news.js"></script>
+<script src="/static/js/connection.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

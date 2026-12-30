@@ -1,0 +1,11 @@
+.env
+.venv/
+.cache/
+__pycache__/
+.pytest_cache/
+*.pyc
+watchlist.json
+data/*
+!data/flowmkt_bt.json
+!data/volsig_bt.json
+dnse-board-public.zip
