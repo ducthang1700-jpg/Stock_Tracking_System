@@ -1,1 +1,1 @@
-"""Máy chủ của DNSE Board."""
+"""Máy chủ của Thắng's Platform."""

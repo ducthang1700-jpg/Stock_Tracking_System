@@ -1020,7 +1020,7 @@ async def lifespan(app: FastAPI):
         await mgr.shutdown()
 
 
-app = FastAPI(title="DNSE Realtime Board", lifespan=lifespan)
+app = FastAPI(title="Thắng's Platform", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
 
 

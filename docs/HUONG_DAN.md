@@ -1,4 +1,4 @@
-# DNSE Board — bảng giá chứng khoán real-time của riêng bạn
+# Thắng's Platform — bảng giá chứng khoán real-time của riêng bạn
 
 Web chạy trên máy bạn, nối WebSocket DNSE bằng SDK chính thức (`dnse-sdk-openapi`):
 

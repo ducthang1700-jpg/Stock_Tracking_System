@@ -60,7 +60,7 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => {
   if (e.target.id !== "dtImp" || !e.target.files[0]) return;
   const f = e.target.files[0], rd = new FileReader();
-  rd.onload = () => { try { const blob = JSON.parse(rd.result); const keys = Object.keys(blob.data || {}).filter(k => PSTORE_NAME[k]); if (blob.app !== "dnse-board" || !keys.length) throw new Error("x"); S.sync.confirm = {name: f.name, blob, keys}; } catch (err) { toast("Tệp không đúng định dạng của DNSE Board.", "error"); } renderDataDlg(); };
+  rd.onload = () => { try { const blob = JSON.parse(rd.result); const keys = Object.keys(blob.data || {}).filter(k => PSTORE_NAME[k]); if (blob.app !== "dnse-board" || !keys.length) throw new Error("x"); S.sync.confirm = {name: f.name, blob, keys}; } catch (err) { toast("Tệp không đúng định dạng của Thắng's Platform.", "error"); } renderDataDlg(); };
   rd.readAsText(f); e.target.value = "";
 });
 function downloadBlob(blob, name) { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([JSON.stringify(blob, null, 1)], {type: "application/json"})); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
@@ -123,7 +123,7 @@ function alFire(a, msg) {
   d.innerHTML = `<b>🔔 ${esc(a.sym)}</b> ${esc(msg)}<button type="button" class="alX" title="Đóng">✕</button>`;
   d.querySelector(".alX").onclick = () => d.remove(); d.onclick = e => { if (e.target.className !== "alX") select(a.sym); };
   box.prepend(d); setTimeout(() => d.remove(), 120000);
-  try { if ("Notification" in window && Notification.permission === "granted") new Notification("DNSE Board · " + a.sym, {body: msg}); } catch (e) { /* bỏ qua */ }
+  try { if ("Notification" in window && Notification.permission === "granted") new Notification("Thắng's Platform · " + a.sym, {body: msg}); } catch (e) { /* bỏ qua */ }
   try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; g.gain.value = 0.08; o.start(); o.stop(c.currentTime + 0.25); } catch (e) { /* bỏ qua */ }
 }
 function alBadge() { const n = S.al.filter(a => alState(a) === "Đang theo dõi").length; $("alBtn").textContent = "Cảnh báo" + (n ? ` (${n})` : ""); }

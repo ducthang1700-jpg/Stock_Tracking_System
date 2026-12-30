@@ -34,7 +34,7 @@ function setPage(p, keep) {
   PAGE = p; document.body.dataset.page = p;
   document.querySelectorAll("#pageNav [data-page]").forEach(b => b.classList.toggle("on", b.dataset.page === p));
   try { localStorage.setItem(PAGE_KEY, p); } catch (e) { /* bỏ qua */ }
-  $("pageTitle").textContent = PAGE_NAME[p]; document.title = PAGE_NAME[p] + " · DNSE Board";
+  $("pageTitle").textContent = PAGE_NAME[p]; document.title = PAGE_NAME[p] + " · Thắng's Platform";
   if (p === "act" || p === "mkt") { const g = MK_GROUP[p]; if (!g.includes(MK.tab)) MK.tab = g[0]; MK.open = true; if (MK.tab === "sig") send({action: "sig_get"}); renderMarket(); }
   else if (p === "pf") renderPf();
   else if (p === "pm") renderPm();

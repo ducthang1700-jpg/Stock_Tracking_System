@@ -83,7 +83,7 @@ def export_all(user: str) -> dict:
 def import_all(user: str, blob) -> list[str]:
     """Nhập từ tệp xuất ra. Chỉ nhận khoá hợp lệ; trả về danh sách khoá đã nhập."""
     if not isinstance(blob, dict) or not isinstance(blob.get("data"), dict):
-        raise ValueError("tệp không đúng định dạng của DNSE Board")
+        raise ValueError("tệp không đúng định dạng của Thắng's Platform")
     done = []
     for k, v in blob["data"].items():
         if k in KEYS and isinstance(v, (dict, list)):

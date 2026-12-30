@@ -1,4 +1,4 @@
-"""Đăng nhập tùy chọn cho DNSE Board.
+"""Đăng nhập tùy chọn cho Thắng's Platform.
 
 - Tắt mặc định: chỉ bật khi `data/users.json` có ít nhất một tài khoản (tạo bằng `python -m tools.adduser`). Khi tắt, app chạy như cũ.
 - Mật khẩu chỉ lưu dạng băm PBKDF2-SHA256 có muối; phiên đăng nhập lưu trong bộ nhớ (khởi động lại app là phải đăng nhập lại).
